@@ -66,6 +66,9 @@
       a JSON string containing an array with the same parameter names as keys.
       For example,
       DRUPAL_DEPRECATION_FILTER_CONFIG='{"enableDebugClassLoader":false}'
+      Note: the legacy SYMFONY_DEPRECATIONS_HELPER environment variable is
+      applied last and, unless set to "disabled", turns the project ignores and
+      the DebugClassLoader back on: unset it to use this override.
     -->
     <bootstrap class="Drupal\TestTools\Extension\DeprecationBridge\DeprecationHandler">
       <!-- Set to true to enable project level deprecation ignore patterns.
