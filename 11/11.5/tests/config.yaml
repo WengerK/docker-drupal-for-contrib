@@ -44,6 +44,15 @@ commandTests:
     exitCode: 0
     expectedOutput: [ 'No tests executed!' ]
     excludedOutput: [ 'is not a writable directory.' ]
+  - name: 'PHPUnit configuration file should works with the legacy SYMFONY_DEPRECATIONS_HELPER'
+    command: 'phpunit'
+    args: ['-c', '/var/www/html/phpunit.xml']
+    envVars:
+      - key: 'SYMFONY_DEPRECATIONS_HELPER'
+        value: 'weak'
+    exitCode: 0
+    expectedOutput: [ 'No tests executed!' ]
+    excludedOutput: [ 'must not be accessed before initialization' ]
 fileExistenceTests:
   - name: 'Root'
     path: '/'
